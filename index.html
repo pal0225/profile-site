@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ぱるるん のプロフィール</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --orange: #FF8C42;
+      --yellow: #FFD166;
+      --peach: #FFB347;
+      --cream: #FFFBF0;
+      --warm-white: #FFFDF9;
+      --text-dark: #3D2B1F;
+      --text-mid: #6B4C35;
+      --accent-pink: #FF6B8A;
+      --card-shadow: 0 8px 32px rgba(255, 140, 66, 0.15);
+      --border-radius: 24px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic', 'Meiryo', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== 背景の肉球模様 ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(255, 179, 71, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(255, 140, 66, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 209, 102, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== ヘッダー ===== */
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(160deg, #FFF3D0 0%, #FFE8B3 40%, #FFDDA0 100%);
+      overflow: hidden;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: var(--cream);
+      border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+    }
+
+    .header-paws {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.18;
+      pointer-events: none;
+      animation: floatPaw 6s ease-in-out infinite;
+    }
+
+    .header-paws:nth-child(1) { top: 10%; left: 5%;  animation-delay: 0s; }
+    .header-paws:nth-child(2) { top: 20%; right: 8%; animation-delay: 1s; }
+    .header-paws:nth-child(3) { bottom: 25%; left: 12%; animation-delay: 2s; }
+    .header-paws:nth-child(4) { bottom: 15%; right: 5%; animation-delay: 3s; }
+    .header-paws:nth-child(5) { top: 50%; left: 2%;  animation-delay: 1.5s; }
+
+    @keyframes floatPaw {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%       { transform: translateY(-12px) rotate(10deg); }
+    }
+
+    /* ===== プロフィール写真 ===== */
+    .profile-image-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 24px;
+      animation: bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes bounceIn {
+      0%   { opacity: 0; transform: scale(0.4) rotate(-5deg); }
+      60%  { transform: scale(1.1) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .profile-image-ring {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--orange), var(--yellow), var(--accent-pink), var(--orange));
+      background-size: 300% 300%;
+      animation: gradientRing 4s ease infinite;
+      box-shadow: 0 8px 32px rgba(255, 140, 66, 0.4);
+    }
+
+    @keyframes gradientRing {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .profile-image-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #ffecd2;
+    }
+
+    .profile-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--orange), var(--peach));
+      border-radius: 50%;
+      border: 3px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      animation: wiggle 2.5s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20%       { transform: rotate(-12deg); }
+      40%       { transform: rotate(12deg); }
+      60%       { transform: rotate(-8deg); }
+      80%       { transform: rotate(8deg); }
+    }
+
+    /* ===== 名前とキャッチコピー ===== */
+    .profile-name {
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, var(--orange) 30%, var(--accent-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeSlideUp 0.6s 0.3s both;
+    }
+
+    .profile-catch {
+      margin-top: 10px;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--yellow), var(--peach));
+      color: var(--text-dark);
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      font-weight: 700;
+      padding: 8px 24px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(255, 179, 71, 0.35);
+      animation: fadeSlideUp 0.6s 0.5s both;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== メインコンテンツ ===== */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ===== カード共通 ===== */
+    .card {
+      background: var(--warm-white);
+      border-radius: var(--border-radius);
+      padding: 28px 28px 24px;
+      box-shadow: var(--card-shadow);
+      border: 2px solid rgba(255, 209, 102, 0.4);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 40px rgba(255, 140, 66, 0.22);
+      transform: translateY(-4px);
+    }
+
+    /* ===== セクションタイトル ===== */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .section-icon.orange  { background: linear-gradient(135deg, var(--orange), var(--peach)); }
+    .section-icon.yellow  { background: linear-gradient(135deg, var(--yellow), #FFAA00); }
+    .section-icon.pink    { background: linear-gradient(135deg, #FF9EC4, var(--accent-pink)); }
+    .section-icon.green   { background: linear-gradient(135deg, #98E4B0, #4CAF7D); }
+    .section-icon.blue    { background: linear-gradient(135deg, #9EC8FF, #5B9FFF); }
+
+    .section-title h2 {
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: 0.03em;
+    }
+
+    /* ===== 自己紹介 ===== */
+    .intro-text {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      line-height: 1.9;
+      color: var(--text-mid);
+      background: linear-gradient(135deg, #FFF9E6, #FFF3CC);
+      border-radius: 16px;
+      padding: 20px 22px;
+      border-left: 4px solid var(--orange);
+    }
+
+    /* ===== データグリッド ===== */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .data-item {
+      background: linear-gradient(135deg, #FFF9E8, #FFF5D6);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1.5px solid rgba(255, 209, 102, 0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .data-item:hover {
+      transform: scale(1.03);
+      border-color: var(--orange);
+    }
+
+    .data-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .data-value {
+      font-size: clamp(0.9rem, 2.2vw, 1rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* ===== タグリスト ===== */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--yellow), #FFBE00);
+      color: var(--text-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(255, 190, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: default;
+    }
+
+    .tag:hover {
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 190, 0, 0.45);
+    }
+
+    .tag.orange-tag {
+      background: linear-gradient(135deg, var(--orange), var(--peach));
+      box-shadow: 0 3px 10px rgba(255, 140, 66, 0.3);
+    }
+
+    .tag.orange-tag:hover {
+      box-shadow: 0 6px 16px rgba(255, 140, 66, 0.45);
+    }
+
+    .tag.pink-tag {
+      background: linear-gradient(135deg, #FFB3C8, var(--accent-pink));
+      color: white;
+      box-shadow: 0 3px 10px rgba(255, 107, 138, 0.3);
+    }
+
+    .tag.pink-tag:hover {
+      box-shadow: 0 6px 16px rgba(255, 107, 138, 0.45);
+    }
+
+    /* ===== 性格バー ===== */
+    .personality-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .personality-chip {
+      background: linear-gradient(135deg, #FFE0A0, #FFD060);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      box-shadow: 0 4px 12px rgba(255, 190, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .personality-chip::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: rgba(255,255,255,0.4);
+      transform: skewX(-20deg);
+      transition: left 0.4s ease;
+    }
+
+    .personality-chip:hover {
+      transform: scale(1.05);
+    }
+
+    .personality-chip:hover::before {
+      left: 130%;
+    }
+
+    /* ===== 食べ物・場所の特別カード ===== */
+    .highlight-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .highlight-item {
+      background: linear-gradient(135deg, #FFF5E0, #FFECC0);
+      border-radius: 16px;
+      padding: 16px;
+      border: 2px solid rgba(255, 209, 102, 0.6);
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .highlight-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .highlight-item .hi-icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .highlight-item .hi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .highlight-item .hi-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .dislike-item {
+      background: linear-gradient(135deg, #FFF0F0, #FFE0E0);
+      border: 2px solid rgba(255, 150, 150, 0.5);
+    }
+
+    /* ===== フッター ===== */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(160deg, #FFE8B3 0%, #FFD48A 100%);
+      font-size: 0.85rem;
+      color: var(--text-mid);
+    }
+
+    .footer-paw {
+      font-size: 1.5rem;
+      animation: floatPaw 4s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    /* ===== スクロール進捗バー ===== */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--orange), var(--yellow), var(--accent-pink));
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s linear;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* ===== TOPへ戻るボタン ===== */
+    #back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--orange), var(--peach));
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 140, 66, 0.45);
+      opacity: 0;
+      transform: scale(0) translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 999;
+      line-height: 1;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    #back-to-top:hover {
+      transform: scale(1.12) translateY(-2px);
+    }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 560px) {
+      header { padding: 44px 16px 32px; }
+
+      .profile-image-ring { width: 160px; height: 160px; }
+
+      main { padding: 28px 14px 60px; gap: 20px; }
+
+      .card { padding: 20px 18px 16px; border-radius: 20px; }
+
+      .data-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+      .highlight-row { grid-template-columns: 1fr; }
+
+      .section-icon { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 12px; }
+    }
+
+    @media (max-width: 380px) {
+      .data-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <!-- ===== ヘッダー ===== -->
+  <header>
+    <span class="header-paws">🐾</span>
+    <span class="header-paws">🐾</span>
+    <span class="header-paws">🐾</span>
+    <span class="header-paws">🐾</span>
+    <span class="header-paws">🐾</span>
+
+    <div class="profile-image-wrap">
+      <div class="profile-image-ring">
+        <img
+          src="Icon/250224_%E8%9F%86%E4%B8%9E%EF%BD%A1%EF%BD%A9%E8%AE%92%E3%83%BBpal%E8%AE%92%E3%83%BB205.jpg"
+          alt="ぱるるんのプロフィール写真"
+          onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#FFD166,#FF8C42)'; this.parentElement.innerHTML += '<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:5rem;\'>🐶</div>';"
+        >
+      </div>
+      <div class="profile-badge">🐾</div>
+    </div>
+
+    <div class="profile-name">ぱるるん</div>
+    <div class="profile-catch">✨ いつもニコニコ ✨</div>
+  </header>
+
+  <!-- ===== メインコンテンツ ===== -->
+  <main>
+
+    <!-- 自己紹介 -->
+    <div class="card">
+      <div class="section-title">
+        <div class="section-icon orange">🐶</div>
+        <h2>自己紹介</h2>
+      </div>
+      <div class="intro-text">
+        ぼくはトイプードルのパルです！<br>
+        2月25日生まれの4歳の男の子です。<br>
+        おやつとお昼寝と女の人が大好きです。
+      </div>
+    </div>
+
+    <!-- 性格・人となり -->
+    <div class="card">
+      <div class="section-title">
+        <div class="section-icon yellow">💛</div>
+        <h2>性格・人となり</h2>
+      </div>
+      <div class="personality-wrap">
+        <div class="personality-chip">😊 愛嬌たっぷり</div>
+        <div class="personality-chip">😄 笑顔</div>
+      </div>
+    </div>
+
+    <!-- スキル -->
+    <div class="card">
+      <div class="section-title">
+        <div class="section-icon orange">⭐</div>
+        <h2>スキル・得意分野</h2>
+      </div>
+      <div class="tag-list">
+        <span class="tag orange-tag">🐾 おすわり</span>
+        <span class="tag orange-tag">😄 ご主人を笑顔にすること</span>
+      </div>
+    </div>
+
+    <!-- 趣味・興味 -->
+    <div class="card">
+      <div class="section-title">
+        <div class="section-icon pink">🎾</div>
+        <h2>趣味・興味</h2>
+      </div>
+      <div class="data-grid">
+        <div class="data-item">
+          <div class="data-label">🎮 趣味</div>
+          <div class="data-value">ボール遊び</div>
+        </div>
+        <div class="data-item">
+          <div class="data-label">❤️ 好きなこと</div>
+          <div class="data-value">おもちゃを壊すこと</div>
+        </div>
+        <div class="data-item">
+          <div class="data-label">🔥 最近ハマっていること</div>
+          <div class="data-value">お昼寝</div>
+        </div>
+        <div class="data-item">
+          <div class="data-label">🎵 好きな曲</div>
+          <div class="data-value">犬のおまわりさん</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 食べ物 -->
+    <div class="card">
+      <div class="section-title">
+        <div class="section-icon yellow">🍖</div>
+        <h2>食べ物</h2>
+      </div>
+      <div class="highlight-row">
+        <div class="highlight-item">
+          <div class="hi-icon">😋</div>
+          <div class="hi-label">好きな食べ物</div>
+          <div class="hi-value">鹿肉</div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">🏠</div>
+          <div class="hi-label">行きつけ</div>
+          <div class="hi-value">おつながり</div>
+        </div>
+        <div class="highlight-item dislike-item">
+          <div class="hi-icon">🙅</div>
+          <div class="hi-label">苦手なもの</div>
+          <div class="hi-value">鱈・黒いワンちゃん</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 場所 -->
+    <div class="card">
+      <div class="section-title">
+        <div class="section-icon green">🗺️</div>
+        <h2>場所・おでかけ</h2>
+      </div>
+      <div class="data-grid">
+        <div class="data-item">
+          <div class="data-label">🏠 好きな場所</div>
+          <div class="data-value">おうち</div>
+        </div>
+        <div class="data-item">
+          <div class="data-label">✈️ 行きたい場所</div>
+          <div class="data-value">ご主人と一緒にいられればどこでも好き</div>
+        </div>
+        <div class="data-item">
+          <div class="data-label">🌸 思い出の場所</div>
+          <div class="data-value">お花見をした舎人公園</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== フッター ===== -->
+  <footer>
+    <div class="footer-paw">🐾</div>
+    <p style="margin-top: 8px;">ぱるるん のプロフィール &copy; 2025</p>
+  </footer>
+
+  <!-- TOPへ戻るボタン -->
+  <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="トップへ戻る">
+    ↑
+  </button>
+
+  <script>
+    // スクロール進捗バー
+    const progressBar = document.getElementById('progress-bar');
+    const backToTop = document.getElementById('back-to-top');
+
+    function onScroll() {
+      const scrollTop = document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+
+      if (scrollTop > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // スクロールアニメーション (Intersection Observer)
+    const cards = document.querySelectorAll('.card');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, i * 60);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    cards.forEach(card => observer.observe(card));
+
+    // タグのホバー時に小さくバウンス
+    document.querySelectorAll('.tag').forEach(tag => {
+      tag.addEventListener('mouseenter', function() {
+        this.style.animation = 'tagBounce 0.3s ease';
+      });
+      tag.addEventListener('animationend', function() {
+        this.style.animation = '';
+      });
+    });
+
+    const style = document.createElement('style');
+    style.textContent = '@keyframes tagBounce { 0%{transform:scale(1)} 50%{transform:scale(1.12) translateY(-3px)} 100%{transform:scale(1.06) translateY(-2px)} }';
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
